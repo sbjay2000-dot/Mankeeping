@@ -1,0 +1,220 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+  
+  body {
+    @apply bg-gray-50 text-gray-900;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 px-4 rounded-lg transition-colors duration-200;
+  }
+  
+  .btn-secondary {
+    @apply bg-gray-200 hover:bg-gray-300 text-gray-800 font-medium py-2 px-4 rounded-lg transition-colors duration-200;
+  }
+  
+  .btn-danger {
+    @apply bg-red-600 hover:bg-red-700 text-white font-medium py-2 px-4 rounded-lg transition-colors duration-200;
+  }
+  
+  .input-field {
+    @apply w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent;
+  }
+  
+  .card {
+    @apply bg-white rounded-lg shadow-sm border border-gray-200 p-6;
+  }
+  
+  .crisis-banner {
+    @apply bg-red-50 border-l-4 border-red-400 p-4 mb-4;
+  }
+  
+  .crisis-banner h3 {
+    @apply text-red-800 font-semibold text-lg;
+  }
+  
+  .crisis-banner p {
+    @apply text-red-700 text-sm;
+  }
+  
+  .mood-tracker {
+    @apply bg-gradient-to-r from-blue-500 to-purple-600 text-white rounded-lg p-6;
+  }
+  
+  .forum-card {
+    @apply bg-white rounded-lg shadow-sm border border-gray-200 p-4 hover:shadow-md transition-shadow duration-200;
+  }
+  
+  .message-bubble {
+    @apply max-w-xs lg:max-w-md px-4 py-2 rounded-lg;
+  }
+  
+  .message-sent {
+    @apply bg-blue-500 text-white ml-auto;
+  }
+  
+  .message-received {
+    @apply bg-gray-200 text-gray-800;
+  }
+  
+  .breathing-circle {
+    @apply w-32 h-32 border-4 border-blue-500 rounded-full flex items-center justify-center text-blue-600 font-semibold;
+  }
+  
+  .therapist-card {
+    @apply bg-white rounded-lg shadow-sm border border-gray-200 p-6 hover:shadow-md transition-shadow duration-200;
+  }
+  
+  .rating-stars {
+    @apply flex items-center space-x-1;
+  }
+  
+  .star {
+    @apply text-yellow-400;
+  }
+  
+  .star-empty {
+    @apply text-gray-300;
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent;
+  }
+  
+  .animate-pulse-slow {
+    animation: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+  
+  .animate-bounce-slow {
+    animation: bounce 2s infinite;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #a8a8a8;
+}
+
+/* Crisis resources styling */
+.crisis-resources {
+  @apply fixed bottom-4 right-4 z-50;
+}
+
+.crisis-button {
+  @apply bg-red-600 hover:bg-red-700 text-white rounded-full w-12 h-12 flex items-center justify-center shadow-lg transition-all duration-200;
+}
+
+.crisis-panel {
+  @apply absolute bottom-16 right-0 bg-white rounded-lg shadow-xl border border-gray-200 p-4 w-80;
+}
+
+/* Breathing exercise animations */
+@keyframes breathe-in {
+  0% { transform: scale(1); }
+  100% { transform: scale(1.2); }
+}
+
+@keyframes breathe-out {
+  0% { transform: scale(1.2); }
+  100% { transform: scale(1); }
+}
+
+.breathing-in {
+  animation: breathe-in 4s ease-in-out;
+}
+
+.breathing-out {
+  animation: breathe-out 4s ease-in-out;
+}
+
+/* Mood tracker animations */
+.mood-emoji {
+  @apply text-4xl cursor-pointer transition-transform duration-200 hover:scale-110;
+}
+
+.mood-selected {
+  @apply scale-125;
+}
+
+/* Loading spinner */
+.spinner {
+  @apply animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600;
+}
+
+/* Toast notifications */
+.toast-success {
+  @apply bg-green-500 text-white;
+}
+
+.toast-error {
+  @apply bg-red-500 text-white;
+}
+
+.toast-info {
+  @apply bg-blue-500 text-white;
+}
+
+/* Responsive design */
+@media (max-width: 640px) {
+  .crisis-panel {
+    @apply w-72 right-0;
+  }
+  
+  .card {
+    @apply p-4;
+  }
+  
+  .btn-primary, .btn-secondary, .btn-danger {
+    @apply py-2 px-3 text-sm;
+  }
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+  body {
+    @apply bg-gray-900 text-gray-100;
+  }
+  
+  .card {
+    @apply bg-gray-800 border-gray-700;
+  }
+  
+  .input-field {
+    @apply bg-gray-800 border-gray-600 text-gray-100;
+  }
+  
+  .forum-card {
+    @apply bg-gray-800 border-gray-700;
+  }
+  
+  .therapist-card {
+    @apply bg-gray-800 border-gray-700;
+  }
+  
+  .message-received {
+    @apply bg-gray-700 text-gray-100;
+  }
+} 
